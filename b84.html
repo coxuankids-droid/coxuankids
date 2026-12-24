@@ -13,7 +13,11 @@ h2{font-size:17px;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 16px;border-top:1px solid #eee}.bar .btn{max-width:488px;margin:auto}
 .note{font-size:13px;color:#666}.f label{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
 .f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;padding:10px;font-size:16px;border:1px solid #e3cfd5;border-radius:8px;font-family:inherit}
-button.btn{width:100%;border:0;background:#d6336c;cursor:pointer}.ok{background:#e6f7ec;border-radius:10px;padding:12px}.ok pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#fff;padding:8px;border-radius:6px}</style></head><body><div class="w">
+button.btn{width:100%;border:0;background:#d6336c;cursor:pointer}.ok{background:#e6f7ec;border-radius:10px;padding:12px}.ok pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#fff;padding:8px;border-radius:6px}
+.toast{position:fixed;left:12px;bottom:78px;z-index:20;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:10px 14px;display:flex;align-items:center;gap:10px;max-width:260px;transform:translateY(16px);opacity:0;transition:all .35s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast .av{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
+.toast .tx b{display:block;font-size:13.5px}.toast .tx span{font-size:13px;color:#444}.toast .tm{font-size:11.5px;color:#999;margin-top:2px}</style></head><body><div class="w">
 <header>CÔ XUÂN KIDS · Thời trang trẻ em</header>
 <img class="cover" src="B84-anh1.jpg" alt="Sét nỉ 2 món áo đỏ quần ghi">
 <div class="pad"><h1>Sét nỉ 2 món áo đỏ quần ghi</h1><div><span class="old-price">240.000 đ</span><span class="price">169.000 đ</span><span class="tag">Còn hàng</span><span class="tag" style="background:#e8f0ff;color:#0a58ca">Miễn phí vận chuyển</span></div>
@@ -51,7 +55,18 @@ function tickCD(){var now=Date.now(),remain=CYCLE-(now%CYCLE);
 var h=Math.floor(remain/3600000),m=Math.floor((remain%3600000)/60000),s=Math.floor((remain%60000)/1000);
 document.getElementById('cd').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
 tickCD();setInterval(tickCD,1000);
+var custs=[{n:'Mai Phạm',t:'2 phút trước',c:'#0a7cff'},{n:'Linh Lê',t:'1 phút trước',c:'#d6336c'},{n:'Nguyễn Nhi',t:'vừa xong',c:'#1b7a3d'}];
+var ci=0;
+function showToast(){var p=custs[ci%custs.length];ci++;
+document.getElementById('toastAv').textContent=p.n.charAt(0);
+document.getElementById('toastAv').style.background=p.c;
+document.getElementById('toastName').textContent=p.n;
+document.getElementById('toastTime').textContent=p.t;
+var el=document.getElementById('toast');el.classList.add('show');
+setTimeout(function(){el.classList.remove('show')},4000)}
+setTimeout(showToast,1500);setInterval(showToast,6000);
 </script>
+<div class="toast" id="toast"><div class="av" id="toastAv"></div><div class="tx"><b id="toastName"></b><span>vừa đặt đơn</span><div class="tm" id="toastTime"></div></div></div>
 <p class="note">Hoặc nhắn trực tiếp cho shop:</p>
 <a class="btn" href="https://m.me/122099752592007716?ref=B84">Nhắn tin đặt hàng qua Messenger</a>
 <h2>Chính sách đổi trả</h2><p>Đổi trả trong 3 ngày. Cần hỗ trợ đổi size, vui lòng nhắn shop qua Messenger.</p>
