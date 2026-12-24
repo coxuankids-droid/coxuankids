@@ -8,7 +8,9 @@ h2{font-size:17px;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td
 .g img{width:100%;display:block;margin-bottom:8px;border-radius:8px}ul{padding-left:20px;margin:0}
 .btn{display:block;text-align:center;background:#0a7cff;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:14px;font-size:17px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 16px;border-top:1px solid #eee}.bar .btn{max-width:488px;margin:auto}
-.note{font-size:13px;color:#666}</style></head><body><div class="w">
+.note{font-size:13px;color:#666}.f label{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;padding:10px;font-size:16px;border:1px solid #e3cfd5;border-radius:8px;font-family:inherit}
+button.btn{width:100%;border:0;background:#d6336c;cursor:pointer}.ok{background:#e6f7ec;border-radius:10px;padding:12px}.ok pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#fff;padding:8px;border-radius:6px}</style></head><body><div class="w">
 <header>CÔ XUÂN KIDS · Thời trang trẻ em</header>
 <img class="cover" src="B84-anh1.jpg" alt="Sét nỉ 2 món áo đỏ quần ghi">
 <div class="pad"><h1>Sét nỉ 2 món áo đỏ quần ghi</h1><div><span class="price">169.000 đ</span><span class="tag">Còn hàng</span></div>
@@ -17,8 +19,29 @@ h2{font-size:17px;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td
 <h2>Bảng chọn size theo cân nặng</h2><table><tr><th>Size</th><th>Cân nặng</th><th>Chiều cao</th></tr><tr><td>90</td><td>7-9 kg</td><td>65-75 cm</td></tr><tr><td>100</td><td>10-11 kg</td><td>75-82 cm</td></tr><tr><td>110</td><td>12-14 kg</td><td>82-92 cm</td></tr><tr><td>120</td><td>15-17 kg</td><td>92-102 cm</td></tr><tr><td>130</td><td>18-20 kg</td><td>102-112 cm</td></tr><tr><td>140</td><td>21-23 kg</td><td>108-118 cm</td></tr><tr><td>150</td><td>24-27 kg</td><td>115-125 cm</td></tr></table>
 <p class="note">Chọn theo cân nặng và chiều cao. Bé tròn người nên chọn lên 1 size. Cần tư vấn size, nhắn shop qua Messenger.</p>
 <h2>Hình ảnh thật tại shop</h2><div class="g"><img src='B84-anh2.jpg' loading='lazy' alt='Sét nỉ 2 món áo đỏ quần ghi ảnh 2'><img src='B84-anh3.jpg' loading='lazy' alt='Sét nỉ 2 món áo đỏ quần ghi ảnh 3'><img src='B84-anh4.jpg' loading='lazy' alt='Sét nỉ 2 món áo đỏ quần ghi ảnh 4'><img src='B84-anh5.jpg' loading='lazy' alt='Sét nỉ 2 món áo đỏ quần ghi ảnh 5'><img src='B84-anh6.jpg' loading='lazy' alt='Sét nỉ 2 món áo đỏ quần ghi ảnh 6'></div>
-<h2>Cách đặt hàng</h2><p>Bấm nút bên dưới để nhắn tin cho shop qua Messenger, gửi mã <b>B84</b>, size và địa chỉ nhận hàng. Shop sẽ xác nhận đơn cho bạn.</p>
+<h2 id="dat">Đặt hàng nhanh</h2><form id="f" class="f" action="https://formsubmit.co/coxuankids@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Đơn hàng mới B84 - Sét nỉ 2 món áo đỏ quần ghi">
+<input type="hidden" name="Mã sản phẩm" value="B84">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://coxuankids-droid.github.io/coxuankids/b84.html?sent=1#dat">
+<label>Size *<select name="Size" required><option value="">-- Chọn size --</option><option>90 (7-9kg)</option><option>100 (10-11kg)</option><option>110 (12-14kg)</option><option>120 (15-17kg)</option><option>130 (18-20kg)</option><option>140 (21-23kg)</option><option>150 (24-27kg)</option></select></label>
+<label>Họ tên người nhận *<input name="Họ tên" required></label>
+<label>Số điện thoại *<input name="Số điện thoại" type="tel" required pattern="0[0-9]{9}" title="Số điện thoại 10 số, bắt đầu bằng 0"></label>
+<label>Địa chỉ nhận hàng (số nhà, xã/phường, tỉnh) *<textarea name="Địa chỉ" rows="2" required></textarea></label>
+<label>Số lượng *<input name="Số lượng" id="sl" type="number" min="1" value="1" required></label>
+<label>Cân nặng / chiều cao của bé (nếu chưa chắc size)<input name="Cân nặng - chiều cao" placeholder="VD: 16kg, 98cm"></label>
+<label>Ghi chú<input name="Ghi chú"></label>
+<p class="note">Tạm tính: <b id="tt">169.000 đ</b> (chưa gồm phí ship). Thanh toán khi nhận hàng.</p>
+<button class="btn" type="submit">Gửi đơn hàng</button></form>
+<div id="ok" class="ok" hidden><b>Đã gửi đơn hàng!</b> Shop đã nhận được thông tin đặt hàng của bạn và sẽ gọi/nhắn xác nhận sớm. Cảm ơn bạn đã ủng hộ CÔ XUÂN KIDS.</div>
+<script>
+var G=169000,sl=document.getElementById('sl');
+sl.oninput=function(){document.getElementById('tt').textContent=(G*(+sl.value||1)).toLocaleString('vi-VN')+' đ'};
+if(location.search.indexOf('sent=1')>-1){document.getElementById('f').hidden=true;document.getElementById('ok').hidden=false}
+</script>
+<p class="note">Hoặc nhắn trực tiếp cho shop:</p>
 <a class="btn" href="https://m.me/122099752592007716?ref=B84">Nhắn tin đặt hàng qua Messenger</a>
 <h2>Chính sách đổi trả</h2><p>Đổi trả trong 3 ngày. Cần hỗ trợ đổi size, vui lòng nhắn shop qua Messenger.</p>
 <p class="note">Màu sắc có thể chênh lệch nhẹ do ánh sáng khi chụp.</p></div></div>
-<div class="bar"><a class="btn" href="https://m.me/122099752592007716?ref=B84">Nhắn tin đặt hàng qua Messenger</a></div></body></html>
+<div class="bar"><a class="btn" href="#dat" style="background:#d6336c">Đặt hàng ngay</a></div></body></html>
